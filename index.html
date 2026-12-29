@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="description" content="Hanbit (한빛) — Structured 1-hour/day Korean learning studio from Hangul to TOPIK II and AI Semiconductor Engineering proficiency.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Hanbit (한빛) — Korean Mastery Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="Hanbit logo" class="brand-logo" width="40" height="40">
+        <div class="brand-text">
+          <div class="brand-title">Hanbit <span class="ko-accent">한빛</span></div>
+          <div class="brand-sub">Korean Mastery Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktop-nav">
+        <button class="nav-item active" data-route="dashboard">
+          <span class="nav-icon" aria-hidden="true">☀️</span>
+          <span>Today's 60m</span>
+        </button>
+        <button class="nav-item" data-route="hangul">
+          <span class="nav-icon" aria-hidden="true">가</span>
+          <span>Hangul Lab</span>
+        </button>
+        <button class="nav-item" data-route="curriculum">
+          <span class="nav-icon" aria-hidden="true">📘</span>
+          <span>Curriculum</span>
+        </button>
+        <button class="nav-item" data-route="srs">
+          <span class="nav-icon" aria-hidden="true">🗂️</span>
+          <span>SRS Flashcards</span>
+          <span class="nav-badge" id="sidebar-due-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-route="practice">
+          <span class="nav-icon" aria-hidden="true">⌨️</span>
+          <span>Practice Studio</span>
+        </button>
+        <button class="nav-item" data-route="roadmap">
+          <span class="nav-icon" aria-hidden="true">🧭</span>
+          <span>3.5-Yr Roadmap</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-stat" id="sidebar-streak">
+          <span class="stat-fire">🔥</span>
+          <div>
+            <div class="stat-val" id="sidebar-streak-val">0 day streak</div>
+            <div class="stat-meta" id="sidebar-today-val">0 / 60 min today</div>
+          </div>
+        </div>
+        <div class="sidebar-controls">
+          <button class="icon-btn" id="toggle-romanization-btn" title="Toggle Romanization (wean off as you master Hangul)">
+            <span id="rom-label">Rom: ON</span>
+          </button>
+          <button class="icon-btn" id="toggle-theme-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <div class="mobile-brand">
+        <img src="./assets/icon.svg" alt="Hanbit" width="30" height="30">
+        <span class="brand-title">Hanbit <span class="ko-accent">한빛</span></span>
+      </div>
+      <div class="mobile-header-actions">
+        <span class="pill-mini" id="mobile-today-pill">0/60m</span>
+        <button class="icon-btn-sm" id="mobile-rom-btn" title="Toggle Romanization">Rom</button>
+        <button class="icon-btn-sm" id="mobile-theme-btn" title="Toggle Theme" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="main-content" id="app-view" tabindex="-1">
+      <div class="loading-state">Loading Hanbit Korean Mastery Studio...</div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-item active" data-route="dashboard">
+        <span class="m-icon">☀️</span>
+        <span class="m-label">Today</span>
+      </button>
+      <button class="mobile-nav-item" data-route="hangul">
+        <span class="m-icon ko-font">가</span>
+        <span class="m-label">Hangul</span>
+      </button>
+      <button class="mobile-nav-item" data-route="curriculum">
+        <span class="m-icon">📘</span>
+        <span class="m-label">Lessons</span>
+      </button>
+      <button class="mobile-nav-item" data-route="srs">
+        <span class="m-icon">🗂️</span>
+        <span class="m-label">SRS</span>
+        <span class="mobile-badge" id="mobile-due-badge" hidden>0</span>
+      </button>
+      <button class="mobile-nav-item" data-route="practice">
+        <span class="m-icon">⌨️</span>
+        <span class="m-label">Practice</span>
+      </button>
+      <button class="mobile-nav-item" data-route="roadmap">
+        <span class="m-icon">🧭</span>
+        <span class="m-label">Plan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
